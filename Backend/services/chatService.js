@@ -90,7 +90,7 @@ export function parseChatKeywords(message, boqSummary) {
 
   const lower = text.toLowerCase()
 
-  if (/\b(add|remove|delete|rename|resize|change|edit)\s+(a\s+|the\s+)?(room|bedroom|kitchen|bathroom|balcony|hall|dimension|length|width|height|wall|door|window)/i.test(lower)) {
+  if (/\b(add|remove|delete|rename|resize|change|edit)\s+(?:(?:a|an|the|new|another|one|extra)\s+)*(room|bedroom|kitchen|bathroom|balcony|hall|dimension|length|width|height|wall|door|window)/i.test(lower)) {
     return {
       intent: 'modify_rooms',
       budgetCap: null,

@@ -23,7 +23,7 @@ const router = Router()
 const aiRateLimit = rateLimit({
   windowMs: 60 * 1000,
   limit: 10,
-  keyGenerator: (req) => String(req.user?._id || req.ip),
+  keyGenerator: (req) => String(req.user?._id || 'anonymous'),
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: { error: 'AI requests are limited to 10 per minute. Please try again shortly.' },
