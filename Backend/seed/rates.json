@@ -1,0 +1,122 @@
+[
+  {
+    "materialName": "flooring_vitrified_tile",
+    "unit": "sqft",
+    "grade": "economy",
+    "ratePerUnit": 85,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "flooring_vitrified_tile",
+    "unit": "sqft",
+    "grade": "standard",
+    "ratePerUnit": 120,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "flooring_vitrified_tile",
+    "unit": "sqft",
+    "grade": "premium",
+    "ratePerUnit": 185,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "wall_paint_emulsion",
+    "unit": "sqft",
+    "grade": "economy",
+    "ratePerUnit": 22,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "wall_paint_emulsion",
+    "unit": "sqft",
+    "grade": "standard",
+    "ratePerUnit": 32,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "wall_paint_emulsion",
+    "unit": "sqft",
+    "grade": "premium",
+    "ratePerUnit": 48,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "cement_plaster",
+    "unit": "sqft",
+    "grade": "economy",
+    "ratePerUnit": 38,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "cement_plaster",
+    "unit": "sqft",
+    "grade": "standard",
+    "ratePerUnit": 50,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "cement_plaster",
+    "unit": "sqft",
+    "grade": "premium",
+    "ratePerUnit": 68,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "brickwork",
+    "unit": "cft",
+    "grade": "economy",
+    "ratePerUnit": 195,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "brickwork",
+    "unit": "cft",
+    "grade": "standard",
+    "ratePerUnit": 240,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "brickwork",
+    "unit": "cft",
+    "grade": "premium",
+    "ratePerUnit": 310,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "concrete_rcc",
+    "unit": "cft",
+    "grade": "economy",
+    "ratePerUnit": 280,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "concrete_rcc",
+    "unit": "cft",
+    "grade": "standard",
+    "ratePerUnit": 350,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  },
+  {
+    "materialName": "concrete_rcc",
+    "unit": "cft",
+    "grade": "premium",
+    "ratePerUnit": 440,
+    "location": "Tamil Nadu",
+    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+  }
+]

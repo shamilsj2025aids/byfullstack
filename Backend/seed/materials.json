@@ -1,0 +1,15 @@
+{
+  "allMaterials": [
+    { "materialName": "flooring_vitrified_tile", "unit": "sqft" },
+    { "materialName": "wall_paint_emulsion", "unit": "sqft" },
+    { "materialName": "cement_plaster", "unit": "sqft" },
+    { "materialName": "brickwork", "unit": "cft" },
+    { "materialName": "concrete_rcc", "unit": "cft" }
+  ],
+  "roomTypeExclusions": {
+    "bathroom": ["wall_paint_emulsion"],
+    "utility": ["wall_paint_emulsion"],
+    "store_room": ["wall_paint_emulsion"],
+    "balcony": ["wall_paint_emulsion", "cement_plaster"]
+  }
+}
