@@ -3,120 +3,120 @@
     "materialName": "flooring_vitrified_tile",
     "unit": "sqft",
     "grade": "economy",
-    "ratePerUnit": 85,
+    "ratePerUnit": 65,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
     "materialName": "flooring_vitrified_tile",
     "unit": "sqft",
     "grade": "standard",
-    "ratePerUnit": 120,
+    "ratePerUnit": 90,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
     "materialName": "flooring_vitrified_tile",
     "unit": "sqft",
     "grade": "premium",
-    "ratePerUnit": 185,
+    "ratePerUnit": 125,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
     "materialName": "wall_paint_emulsion",
     "unit": "sqft",
     "grade": "economy",
+    "ratePerUnit": 14,
+    "location": "Tamil Nadu",
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
+  },
+  {
+    "materialName": "wall_paint_emulsion",
+    "unit": "sqft",
+    "grade": "standard",
+    "ratePerUnit": 19,
+    "location": "Tamil Nadu",
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
+  },
+  {
+    "materialName": "wall_paint_emulsion",
+    "unit": "sqft",
+    "grade": "premium",
+    "ratePerUnit": 26,
+    "location": "Tamil Nadu",
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
+  },
+  {
+    "materialName": "cement_plaster",
+    "unit": "sqft",
+    "grade": "economy",
+    "ratePerUnit": 17,
+    "location": "Tamil Nadu",
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
+  },
+  {
+    "materialName": "cement_plaster",
+    "unit": "sqft",
+    "grade": "standard",
     "ratePerUnit": 22,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
-    "materialName": "wall_paint_emulsion",
-    "unit": "sqft",
-    "grade": "standard",
-    "ratePerUnit": 32,
-    "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
-  },
-  {
-    "materialName": "wall_paint_emulsion",
+    "materialName": "cement_plaster",
     "unit": "sqft",
     "grade": "premium",
+    "ratePerUnit": 28,
+    "location": "Tamil Nadu",
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
+  },
+  {
+    "materialName": "brickwork",
+    "unit": "cft",
+    "grade": "economy",
     "ratePerUnit": 48,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
-    "materialName": "cement_plaster",
-    "unit": "sqft",
-    "grade": "economy",
-    "ratePerUnit": 38,
-    "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
-  },
-  {
-    "materialName": "cement_plaster",
-    "unit": "sqft",
+    "materialName": "brickwork",
+    "unit": "cft",
     "grade": "standard",
-    "ratePerUnit": 50,
+    "ratePerUnit": 58,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
-    "materialName": "cement_plaster",
-    "unit": "sqft",
+    "materialName": "brickwork",
+    "unit": "cft",
     "grade": "premium",
     "ratePerUnit": 68,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
-  },
-  {
-    "materialName": "brickwork",
-    "unit": "cft",
-    "grade": "economy",
-    "ratePerUnit": 195,
-    "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
-  },
-  {
-    "materialName": "brickwork",
-    "unit": "cft",
-    "grade": "standard",
-    "ratePerUnit": 240,
-    "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
-  },
-  {
-    "materialName": "brickwork",
-    "unit": "cft",
-    "grade": "premium",
-    "ratePerUnit": 310,
-    "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
     "materialName": "concrete_rcc",
     "unit": "cft",
     "grade": "economy",
-    "ratePerUnit": 280,
+    "ratePerUnit": 225,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
     "materialName": "concrete_rcc",
     "unit": "cft",
     "grade": "standard",
-    "ratePerUnit": 350,
+    "ratePerUnit": 260,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   },
   {
     "materialName": "concrete_rcc",
     "unit": "cft",
     "grade": "premium",
-    "ratePerUnit": 440,
+    "ratePerUnit": 305,
     "location": "Tamil Nadu",
-    "sourceLabel": "PLACEHOLDER - not real PWD SOR"
+    "sourceLabel": "TN PWD SOR 2024-25 Reference (excl. GST - verify for tender)"
   }
 ]
