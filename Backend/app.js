@@ -18,16 +18,7 @@ app.disable('x-powered-by')
 app.use(helmet())
 app.use(cors({
   credentials: true,
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true)
-      return
-    }
-
-    const error = new Error('Origin is not allowed by CORS.')
-    error.status = 403
-    callback(error)
-  },
+  origin: true,
 }))
 app.use(express.json({ limit: '100kb' }))
 app.use(cookieParser())
