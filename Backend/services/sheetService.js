@@ -21,10 +21,19 @@ export function buildTabTitle(projectName, jobId) {
   return `${base}-${suffix}`
 }
 
+function stripWrappingQuotes(value) {
+  if (typeof value !== 'string') return ''
+  const trimmed = value.trim()
+  if ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
+    return trimmed.slice(1, -1).trim()
+  }
+  return trimmed
+}
+
 function getSheetConfig() {
-  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim()
-  const rawKey = process.env.GOOGLE_PRIVATE_KEY?.trim()
-  const spreadsheetId = process.env.GOOGLE_SHEET_ID?.trim()
+  const email = stripWrappingQuotes(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL)
+  const rawKey = stripWrappingQuotes(process.env.GOOGLE_PRIVATE_KEY)
+  const spreadsheetId = stripWrappingQuotes(process.env.GOOGLE_SHEET_ID)
 
   if (!email || !rawKey || !spreadsheetId) {
     const error = new Error('Google Sheets integration is not configured on the server.')
