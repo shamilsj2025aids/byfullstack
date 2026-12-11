@@ -3,6 +3,7 @@ import Job from '../models/Job.js'
 import Rate from '../models/Rate.js'
 import { readObjectBody, requireStringFields, validateId } from '../middleware/request.js'
 import { buildBoqCsv, computeJobBoq } from '../services/boqService.js'
+import { buildBoqExcel, buildBoqPdf } from '../services/exportService.js'
 import { validateConstraints } from '../services/budgetService.js'
 import { parseChatMessage } from '../services/chatService.js'
 import {
@@ -365,6 +366,34 @@ export async function exportBoqCsv(req, res) {
   res.setHeader('Content-Type', 'text/csv; charset=utf-8')
   res.setHeader('Content-Disposition', `attachment; filename="${safeName}_boq.csv"`)
   res.send(csv)
+}
+
+export async function exportBoqExcel(req, res) {
+  const job = await findOwnedJob(req.params.id, req.user._id)
+  assertJobTransition(job.status, 'exported')
+
+  const buffer = buildBoqExcel(job)
+  job.status = 'exported'
+  await job.save()
+
+  const safeName = job.projectName.replace(/[^a-z0-9-_]+/gi, '_').slice(0, 60) || 'boq'
+  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+  res.setHeader('Content-Disposition', `attachment; filename="${safeName}_boq.xlsx"`)
+  res.send(buffer)
+}
+
+export async function exportBoqPdf(req, res) {
+  const job = await findOwnedJob(req.params.id, req.user._id)
+  assertJobTransition(job.status, 'exported')
+
+  const buffer = buildBoqPdf(job)
+  job.status = 'exported'
+  await job.save()
+
+  const safeName = job.projectName.replace(/[^a-z0-9-_]+/gi, '_').slice(0, 60) || 'boq'
+  res.setHeader('Content-Type', 'application/pdf')
+  res.setHeader('Content-Disposition', `attachment; filename="${safeName}_boq.pdf"`)
+  res.send(buffer)
 }
 
 export async function syncSheet(req, res) {

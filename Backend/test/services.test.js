@@ -8,6 +8,7 @@ import { assertJobTransition, canTransitionJob } from '../services/jobStateServi
 import { calculateRoomQuantities, getMaterialsForRoomType } from '../services/quantityEngine.js'
 import { classifyRoom } from '../services/roomClassifier.js'
 import { buildTabTitle, sanitizeSheetText } from '../services/sheetService.js'
+import { buildBoqExcel, buildBoqPdf } from '../services/exportService.js'
 
 test('quantity engine computes exact hand-verified quantities for a standard bedroom', () => {
   const result = calculateRoomQuantities({
@@ -178,4 +179,45 @@ test('sheet text sanitizer neutralizes formula prefixes and tab title strips for
   const title = buildTabTitle('Villa [Phase 1]: A/B*?', '507f1f77bcf86cd799439011')
   assert.equal(/[[\]*?:/\\]/.test(title), false)
   assert.equal(title.endsWith('-439011'), true)
+})
+
+test('export service generates valid xlsx zip and pdf buffers', () => {
+  const sampleJob = {
+    projectName: 'Chennai Home',
+    location: 'Tamil Nadu',
+    calculatedAt: new Date('2026-12-09T10:00:00Z'),
+    totalCost: 25000,
+    notes: ['Preliminary estimate.'],
+    rooms: [
+      {
+        roomName: 'Living Room',
+        roomType: 'living_room',
+        lengthFt: 12,
+        widthFt: 10,
+        areaSqft: 120,
+        roomTotalCost: 25000,
+        materials: [
+          {
+            materialName: 'flooring_vitrified_tile',
+            unit: 'sqft',
+            theoreticalQuantity: 120,
+            correctionFactor: 1,
+            correctionConfidence: 'fallback',
+            quantity: 120,
+            grade: 'standard',
+            ratePerUnit: 90,
+            totalCost: 10800,
+          },
+        ],
+      },
+    ],
+  }
+
+  const xlsx = buildBoqExcel(sampleJob)
+  assert.equal(xlsx[0], 0x50)
+  assert.equal(xlsx[1], 0x4b)
+
+  const pdf = buildBoqPdf(sampleJob)
+  assert.equal(pdf.subarray(0, 8).toString('utf8'), '%PDF-1.4')
+  assert.equal(pdf.toString('utf8').includes('Chennai Home'), true)
 })

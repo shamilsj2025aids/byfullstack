@@ -8,6 +8,8 @@ import {
   deleteJob,
   detectRooms,
   exportBoqCsv,
+  exportBoqExcel,
+  exportBoqPdf,
   getBoq,
   getJob,
   listJobs,
@@ -42,6 +44,8 @@ router.patch('/:id/constraints', setConstraints)
 router.post('/:id/calculate', calculateJob)
 router.get('/:id/boq', getBoq)
 router.get('/:id/export', exportBoqCsv)
+router.get('/:id/export/excel', exportBoqExcel)
+router.get('/:id/export/pdf', exportBoqPdf)
 router.post('/:id/sheet', syncSheet)
 router.post('/:id/chat', aiRateLimit, chatOnJob)
 
