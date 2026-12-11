@@ -1,4 +1,3 @@
-import { Compass, LogOut } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function TopBar({ user, onLogout }) {
@@ -6,18 +5,14 @@ export default function TopBar({ user, onLogout }) {
     <header className="topbar">
       <div className="topbar-inner">
         <Link className="brand-link" to="/">
-          <span className="brand-icon">
-            <Compass size={18} />
-          </span>
-          <span className="brand-name">PlanQuant</span>
-          <span className="brand-tag">BOQ Estimator</span>
+          <img className="brand-logo" src="/by-logo.png" alt="BY" />
+          <span className="brand-name">BOQ Studio</span>
         </Link>
         {user && (
           <div className="topbar-actions">
             <span className="topbar-user">{user.name}</span>
-            <button className="ghost-button" type="button" onClick={onLogout}>
-              <LogOut size={15} />
-              <span>Sign out</span>
+            <button className="topbar-signout" type="button" onClick={onLogout}>
+              Sign out
             </button>
           </div>
         )}

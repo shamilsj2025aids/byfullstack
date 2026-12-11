@@ -23,7 +23,7 @@ export default function CalculatingScreen() {
 
   return (
     <main className="calculating-page">
-      <section className="calculating-card">
+      <section className="calculating-inner">
         <svg className="blueprint-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
           <rect className="bp-line bp-delay-1" x="20" y="20" width="240" height="140" strokeWidth="2" />
           <line className="bp-line bp-delay-2" x1="130" y1="20" x2="130" y2="160" strokeWidth="2" />
@@ -34,14 +34,14 @@ export default function CalculatingScreen() {
           <line className="bp-line bp-delay-5" x1="182" y1="160" x2="224" y2="160" strokeWidth="4" />
         </svg>
 
-        <h1>Calculating Bill of Quantities</h1>
+        <h1 className="page-title">Calculating Estimate</h1>
         <p className="muted-copy">
-          Running deterministic quantity formulas, pricing materials from the rate table, and syncing the Google Sheet.
+          Running deterministic room-level quantity formulas and pricing materials from the rate schedule.
         </p>
 
         {error && (
           <div className="calculating-error">
-            <p className="error-banner" role="alert">{error}</p>
+            <p className="error-line" role="alert">{error}</p>
             <button className="secondary-button" type="button" onClick={() => navigate(`/plans/${id}/constraints`)}>
               Back to constraints
             </button>

@@ -26,13 +26,15 @@ export default function AuthScreen({ mode, onSuccess }) {
 
   return (
     <main className="auth-page">
-      <section className="auth-card" aria-labelledby="auth-heading">
-        <span className="eyebrow">{isRegister ? 'CREATE ACCOUNT' : 'ENGINEER SIGN IN'}</span>
-        <h1 id="auth-heading">{isRegister ? 'Start estimating with PlanQuant' : 'Sign in to your BOQ workspace'}</h1>
+      <section className="auth-column" aria-labelledby="auth-heading">
+        <span className="eyebrow">{isRegister ? 'Create account' : 'Engineer sign in'}</span>
+        <h1 className="page-title" id="auth-heading">
+          {isRegister ? 'Begin estimating' : 'Welcome back'}
+        </h1>
         <p className="muted-copy">
           {isRegister
-            ? 'Create an account to upload floor plans, verify room dimensions, and generate INR BOQs.'
-            : 'Enter your credentials to open your saved plans and estimates.'}
+            ? 'Upload floor plans, confirm room dimensions, and export structured INR bills of quantities.'
+            : 'Sign in to open your saved building plans and cost schedules.'}
         </p>
 
         <form className="stack-form" onSubmit={handleSubmit}>
@@ -74,7 +76,7 @@ export default function AuthScreen({ mode, onSuccess }) {
             {isRegister && <small className="field-hint">Use at least 8 characters.</small>}
           </label>
 
-          {error && <p className="error-banner" role="alert">{error}</p>}
+          {error && <p className="error-line" role="alert">{error}</p>}
 
           <button className="primary-button full-width" type="submit" disabled={submitting}>
             {submitting ? 'Please wait...' : isRegister ? 'Create account' : 'Sign in'}

@@ -1,26 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --surface-muted: #f0eee8;
-  --ink: #182230;
-  --ink-muted: #556171;
-  --border: #d7dce2;
-  --accent: #1e4e79;
-  --accent-hover: #173d60;
-  --accent-soft: #e6eff7;
-  --warning-bg: #fef7e8;
-  --warning-border: #e2b866;
-  --warning-ink: #8a5108;
-  --danger: #b42318;
-  --danger-bg: #fef3f2;
-  --success: #1f6f54;
-  --success-bg: #eaf6f1;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --radius: 10px;
+  --purple-deep: #3B1360;
+  --purple-vivid: #922DEF;
+  --neutral-light: #E9E9E9;
+  --beige: #CFC3B4;
+  --brown: #725645;
+  --bg: #F6F3EE;
+  --ink: #22142B;
+  --ink-muted: #725645;
+  --danger: #9B2226;
+  --font-title: 'BBH Bartle', sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
 }
 
 * {
@@ -32,14 +24,22 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
+h1 {
+  font-family: var(--font-title);
   margin: 0;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+h2, h3 {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -52,5 +52,10 @@ a {
 }
 
 input, select, button {
-  font-family: inherit;
+  font-family: var(--font-body);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  line-height: 1;
 }

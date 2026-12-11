@@ -1,4 +1,3 @@
-import { FileUp, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import StepHeader from '../components/StepHeader'
@@ -132,7 +131,7 @@ export default function RoomsScreen() {
 
       <div className="mode-tabs">
         <button
-          className={`tab-button ${mode === 'upload' ? 'is-active' : ''}`}
+          className={`tab-link ${mode === 'upload' ? 'is-active' : ''}`}
           type="button"
           onClick={() => {
             setMode('upload')
@@ -142,7 +141,7 @@ export default function RoomsScreen() {
           Upload floor plan
         </button>
         <button
-          className={`tab-button ${mode === 'manual' ? 'is-active' : ''}`}
+          className={`tab-link ${mode === 'manual' ? 'is-active' : ''}`}
           type="button"
           onClick={() => {
             setMode('manual')
@@ -153,17 +152,17 @@ export default function RoomsScreen() {
         </button>
       </div>
 
-      {error && <p className="error-banner" role="alert">{error}</p>}
+      {error && <p className="error-line" role="alert">{error}</p>}
 
       {mode === 'upload' ? (
-        <form className="panel-card" onSubmit={handleUploadSubmit}>
+        <form className="open-section" onSubmit={handleUploadSubmit}>
           <h2>Upload floor plan image or PDF</h2>
           <p className="muted-copy">
-            The file is held in memory only for room detection and immediately discarded. Maximum 5 MB (PNG, JPEG, WEBP, or PDF).
+            The file stays in memory only for room detection and is discarded immediately. Maximum 5 MB (PNG, JPEG, WEBP, or PDF).
           </p>
 
           <label className="dropzone">
-            <FileUp size={28} />
+            <span className="material-symbols-outlined ms-upload" aria-hidden="true">upload_file</span>
             <strong>{selectedFile ? selectedFile.name : 'Choose a floor plan file'}</strong>
             <span className="muted-copy">
               {selectedFile
@@ -186,17 +185,16 @@ export default function RoomsScreen() {
       ) : (
         <form className="stack-list" onSubmit={handleManualSubmit}>
           {rooms.map((room, index) => (
-            <section key={room.localKey} className="room-card slide-in-card">
-              <div className="room-card-head">
+            <section key={room.localKey} className="room-section slide-in-item">
+              <div className="room-section-head">
                 <h3>Room {index + 1}</h3>
                 {rooms.length > 1 && (
                   <button
-                    className="danger-ghost-button small-button"
+                    className="text-button danger-text"
                     type="button"
                     onClick={() => removeRoom(index)}
                   >
-                    <Trash2 size={14} />
-                    <span>Remove</span>
+                    Remove
                   </button>
                 )}
               </div>
@@ -296,8 +294,7 @@ export default function RoomsScreen() {
 
           <div className="form-footer spread">
             <button className="secondary-button" type="button" onClick={addRoom}>
-              <Plus size={16} />
-              <span>Add room</span>
+              Add another room
             </button>
             <button className="primary-button" type="submit" disabled={submitting}>
               {submitting ? 'Saving rooms...' : 'Continue to confirm'}

@@ -1,19 +1,12 @@
-import {
-  AlertTriangle,
-  Download,
-  ExternalLink,
-  PenSquare,
-  RefreshCw,
-  Send,
-} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import AnimatedNumber from '../components/AnimatedNumber'
 import StepHeader from '../components/StepHeader'
 import {
   getExportCsvUrl,
+  getExportExcelUrl,
+  getExportPdfUrl,
   getPlanBoq,
-  retrySheetSync,
   sendChatMessage,
 } from '../lib/api'
 import { formatInr, formatMaterialName, formatRoomType } from '../lib/format'
@@ -23,7 +16,6 @@ export default function ResultsScreen() {
   const navigate = useNavigate()
   const [boq, setBoq] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [syncingSheet, setSyncingSheet] = useState(false)
   const [chatInput, setChatInput] = useState('')
   const [chatLog, setChatLog] = useState([])
   const [sendingChat, setSendingChat] = useState(false)
@@ -45,19 +37,6 @@ export default function ResultsScreen() {
       active = false
     }
   }, [id])
-
-  async function handleRetrySheet() {
-    setError('')
-    setSyncingSheet(true)
-    try {
-      const updated = await retrySheetSync(id)
-      setBoq(updated)
-    } catch (requestError) {
-      setError(requestError.message || 'Unable to sync Google Sheet.')
-    } finally {
-      setSyncingSheet(false)
-    }
-  }
 
   async function handleChatSubmit(event) {
     event.preventDefault()
@@ -89,7 +68,7 @@ export default function ResultsScreen() {
   if (!boq) {
     return (
       <main className="page-shell">
-        <p className="error-banner" role="alert">{error || 'BOQ not found.'}</p>
+        <p className="error-line" role="alert">{error || 'BOQ not found.'}</p>
       </main>
     )
   }
@@ -101,20 +80,17 @@ export default function ResultsScreen() {
       <StepHeader activeStep="results" projectName={boq.projectName} location={boq.location} />
 
       {hasProvisionalRates && (
-        <div className="provisional-banner" role="status">
-          <AlertTriangle size={18} />
-          <span>
-            Provisional rates banner: this estimate uses PLACEHOLDER rate figures and not official PWD Schedule of Rates. Verify rates before tender or procurement.
-          </span>
-        </div>
+        <p className="warning-block" role="status">
+          Provisional rates notice: verify unit rates against signed PWD Schedule of Rates before tender or procurement.
+        </p>
       )}
 
-      {error && <p className="error-banner" role="alert">{error}</p>}
+      {error && <p className="error-line" role="alert">{error}</p>}
 
-      <section className="summary-strip">
-        <div className="summary-total-card">
-          <span className="eyebrow">GRAND TOTAL (INR)</span>
-          <div className="grand-total-value mono-value">
+      <section className="summary-band">
+        <div>
+          <span className="eyebrow">Grand total (INR)</span>
+          <div className="grand-total-value">
             <AnimatedNumber value={boq.totalCost} formatter={formatInr} />
           </div>
           <p className="muted-copy">
@@ -127,59 +103,43 @@ export default function ResultsScreen() {
         <div className="export-actions">
           <a
             className="primary-button reveal-item"
-            style={{ animationDelay: '60ms' }}
+            style={{ animationDelay: '50ms' }}
+            href={getExportPdfUrl(id)}
+          >
+            <span className="material-symbols-outlined ms-icon" aria-hidden="true">download</span>
+            <span>PDF</span>
+          </a>
+          <a
+            className="secondary-button reveal-item"
+            style={{ animationDelay: '110ms' }}
+            href={getExportExcelUrl(id)}
+          >
+            <span className="material-symbols-outlined ms-icon" aria-hidden="true">download</span>
+            <span>Excel</span>
+          </a>
+          <a
+            className="secondary-button reveal-item"
+            style={{ animationDelay: '170ms' }}
             href={getExportCsvUrl(id)}
           >
-            <Download size={16} />
-            <span>Download CSV</span>
+            <span className="material-symbols-outlined ms-icon" aria-hidden="true">download</span>
+            <span>CSV</span>
           </a>
-
-          {boq.sheetStatus === 'synced' && boq.sheetUrl && (
-            <a
-              className="secondary-button reveal-item"
-              style={{ animationDelay: '130ms' }}
-              href={boq.sheetUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <ExternalLink size={16} />
-              <span>Open in Google Sheets</span>
-            </a>
-          )}
-
-          {boq.sheetStatus === 'failed' && (
-            <button
-              className="secondary-button reveal-item"
-              style={{ animationDelay: '130ms' }}
-              type="button"
-              disabled={syncingSheet}
-              onClick={handleRetrySheet}
-            >
-              <RefreshCw size={16} />
-              <span>{syncingSheet ? 'Retrying sync...' : 'Retry Google Sheet sync'}</span>
-            </button>
-          )}
-
           <button
-            className="ghost-button reveal-item"
-            style={{ animationDelay: '200ms' }}
+            className="text-button accent-text reveal-item"
+            style={{ animationDelay: '230ms' }}
             type="button"
             onClick={() => navigate(`/plans/${id}/confirm`)}
           >
-            <PenSquare size={15} />
-            <span>Edit rooms</span>
+            Edit rooms
           </button>
         </div>
       </section>
 
-      {boq.sheetStatus === 'failed' && boq.sheetError && (
-        <p className="warning-inline">Google Sheet sync issue: {boq.sheetError}</p>
-      )}
-
       <section className="results-layout">
         <div className="boq-column">
           {(boq.rooms || []).map((room) => (
-            <article key={room.roomId} className="boq-room-card">
+            <article key={room.roomId} className="boq-room-section">
               <div className="boq-room-head">
                 <div>
                   <h2>{room.roomName}</h2>
@@ -187,7 +147,7 @@ export default function ResultsScreen() {
                     {formatRoomType(room.roomType)} · {room.lengthFt} x {room.widthFt} ft ({room.areaSqft} sqft) · Ceiling {room.ceilingHeightFt} ft
                   </p>
                 </div>
-                <div className="room-subtotal mono-value">
+                <div className="room-subtotal">
                   <AnimatedNumber value={room.roomTotalCost} formatter={formatInr} />
                 </div>
               </div>
@@ -213,10 +173,10 @@ export default function ResultsScreen() {
                       <tr key={line.materialName}>
                         <td>{formatMaterialName(line.materialName)}</td>
                         <td className="capitalize">{line.grade}</td>
-                        <td className="mono-value">{line.quantity}</td>
+                        <td className="amount-text">{line.quantity}</td>
                         <td>{line.unit}</td>
-                        <td className="mono-value">{formatInr(line.ratePerUnit)}</td>
-                        <td className="mono-value">{formatInr(line.totalCost)}</td>
+                        <td className="amount-text">{formatInr(line.ratePerUnit)}</td>
+                        <td className="amount-text">{formatInr(line.totalCost)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -225,7 +185,7 @@ export default function ResultsScreen() {
             </article>
           ))}
 
-          <section className="notes-card">
+          <section className="notes-section">
             <h3>Estimate notes and assumptions</h3>
             <ul>
               {(boq.notes || []).map((note, index) => (
@@ -235,10 +195,10 @@ export default function ResultsScreen() {
           </section>
         </div>
 
-        <aside className="chat-panel">
+        <aside className="chat-rail">
           <h3>Adjust estimate</h3>
           <p className="muted-copy">
-            Ask to change the budget cap (for example "set budget to 8 lakh") or switch material grades ("use economy tiles"). Room edits will return you to the confirm step.
+            Ask to change the budget cap (for example &quot;set budget to 8 lakh&quot;) or switch material grades (&quot;use economy tiles&quot;). Room edits return you to the confirm step.
           </p>
 
           <div className="chat-messages">
@@ -246,8 +206,9 @@ export default function ResultsScreen() {
               <p className="chat-placeholder">No messages yet.</p>
             ) : (
               chatLog.map((entry, index) => (
-                <div key={index} className={`chat-bubble chat-${entry.sender}`}>
-                  {entry.text}
+                <div key={index} className={`chat-line chat-${entry.sender}`}>
+                  <span className="chat-role">{entry.sender === 'user' ? 'You' : 'Estimator'}</span>
+                  <p>{entry.text}</p>
                 </div>
               ))
             )}
@@ -255,14 +216,13 @@ export default function ResultsScreen() {
 
           <form className="chat-form" onSubmit={handleChatSubmit}>
             <input
-              placeholder="e.g. Set budget to 10 lakh and use economy paint"
+              placeholder="Set budget to 10 lakh..."
               value={chatInput}
               maxLength={500}
               onChange={(event) => setChatInput(event.target.value)}
             />
-            <button className="primary-button small-button" type="submit" disabled={sendingChat}>
-              <Send size={15} />
-              <span>{sendingChat ? '...' : 'Send'}</span>
+            <button className="primary-button" type="submit" disabled={sendingChat}>
+              {sendingChat ? '...' : 'Send'}
             </button>
           </form>
         </aside>

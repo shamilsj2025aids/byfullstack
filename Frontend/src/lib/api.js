@@ -167,3 +167,11 @@ export async function listRates(location) {
 export function getExportCsvUrl(id) {
   return `${apiBaseUrl}/api/jobs/${id}/export`
 }
+
+export function getExportExcelUrl(id) {
+  return `${apiBaseUrl}/api/jobs/${id}/export/excel`
+}
+
+export function getExportPdfUrl(id) {
+  return `${apiBaseUrl}/api/jobs/${id}/export/pdf`
+}

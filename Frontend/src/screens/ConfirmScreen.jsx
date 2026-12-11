@@ -1,4 +1,3 @@
-import { CheckCircle2, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import StepHeader from '../components/StepHeader'
@@ -118,28 +117,27 @@ export default function ConfirmScreen() {
     <main className="page-shell">
       <StepHeader activeStep="confirm" projectName={plan?.projectName} location={plan?.location} />
 
-      <div className="info-banner">
-        Review every room before calculation. Any ceiling height or wall thickness marked as default came from standard assumptions and should be verified against your drawings.
-      </div>
+      <p className="notice-line">
+        Review every room before calculation. Any ceiling height or wall thickness marked as default should be verified against your drawings.
+      </p>
 
-      {error && <p className="error-banner" role="alert">{error}</p>}
+      {error && <p className="error-line" role="alert">{error}</p>}
 
       <form className="stack-list" onSubmit={handleConfirm}>
         {rooms.map((room, index) => (
-          <section key={room.roomId || index} className="room-card slide-in-card">
-            <div className="room-card-head">
+          <section key={room.roomId || index} className="room-section slide-in-item">
+            <div className="room-section-head">
               <div className="room-head-meta">
                 <h3>{room.roomName || `Room ${index + 1}`}</h3>
-                <span className="source-pill">{room.source === 'vision' ? 'Detected from plan' : 'Manual'}</span>
+                <span className="source-label">{room.source === 'vision' ? 'Detected from plan' : 'Manual'}</span>
               </div>
               {rooms.length > 1 && (
                 <button
-                  className="danger-ghost-button small-button"
+                  className="text-button danger-text"
                   type="button"
                   onClick={() => removeRoom(index)}
                 >
-                  <Trash2 size={14} />
-                  <span>Remove</span>
+                  Remove
                 </button>
               )}
             </div>
@@ -259,12 +257,10 @@ export default function ConfirmScreen() {
 
         <div className="form-footer spread">
           <button className="secondary-button" type="button" onClick={addRoom}>
-            <Plus size={16} />
-            <span>Add room</span>
+            Add room
           </button>
           <button className="primary-button" type="submit" disabled={submitting}>
-            <CheckCircle2 size={16} />
-            <span>{submitting ? 'Confirming...' : 'Confirm rooms'}</span>
+            {submitting ? 'Confirming...' : 'Confirm rooms'}
           </button>
         </div>
       </form>

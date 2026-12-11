@@ -1,4 +1,3 @@
-import { AlertTriangle, Calculator } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import StepHeader from '../components/StepHeader'
@@ -90,14 +89,11 @@ export default function ConstraintsScreen() {
     <main className="page-shell">
       <StepHeader activeStep="constraints" projectName={plan?.projectName} location={plan?.location} />
 
-      {error && <p className="error-banner" role="alert">{error}</p>}
+      {error && <p className="error-line" role="alert">{error}</p>}
 
       {warnings.length > 0 && (
-        <section className="warning-panel" role="status">
-          <div className="warning-head">
-            <AlertTriangle size={18} />
-            <strong>Backend validation warnings</strong>
-          </div>
+        <section className="warning-block" role="status">
+          <strong>Validation warnings</strong>
           <ul>
             {warnings.map((warning, index) => (
               <li key={index}>{warning}</li>
@@ -106,14 +102,14 @@ export default function ConstraintsScreen() {
         </section>
       )}
 
-      <section className="panel-card">
+      <section className="open-section">
         <h2>Budget cap and material grades</h2>
         <p className="muted-copy">
-          Leave the budget cap blank if you want an unconstrained estimate, or set an INR cap to check against the cheapest available rates.
+          Leave the budget cap blank for an unconstrained estimate, or set an INR limit to compare against minimum available rates.
         </p>
 
         <div className="budget-block">
-          <label className="field">
+          <label className="field budget-input-field">
             <span>Budget cap (INR, optional)</span>
             <input
               type="number"
@@ -141,12 +137,12 @@ export default function ConstraintsScreen() {
           </div>
           {minimumCost !== null && (
             <p className="muted-copy">
-              Minimum possible cost across confirmed rooms (cheapest grades): <strong className="mono-value">{formatInr(minimumCost)}</strong>
+              Minimum possible cost across confirmed rooms (cheapest grades): <strong className="amount-text">{formatInr(minimumCost)}</strong>
             </p>
           )}
         </div>
 
-        <div className="grade-grid">
+        <div className="grade-list">
           {materialOptions.map((material) => (
             <label key={material.value} className="grade-row">
               <span>{material.label}</span>
@@ -177,8 +173,7 @@ export default function ConstraintsScreen() {
             disabled={saving}
             onClick={() => saveConstraints(true)}
           >
-            <Calculator size={16} />
-            <span>{saving ? 'Preparing...' : savedOnce ? 'Calculate BOQ' : 'Save and calculate BOQ'}</span>
+            {saving ? 'Preparing...' : savedOnce ? 'Calculate BOQ' : 'Save and calculate BOQ'}
           </button>
         </div>
       </section>

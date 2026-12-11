@@ -1,4 +1,3 @@
-import { FileUp, FolderOpen, PenSquare, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { createPlan, deletePlan, listPlans } from '../lib/api'
@@ -60,109 +59,104 @@ export default function PlansScreen() {
 
   return (
     <main className="page-shell">
-      <section className="hero-panel">
-        <div>
-          <span className="eyebrow">NEW ESTIMATE</span>
-          <h1>Bill of Quantities Workspace</h1>
-          <p className="muted-copy">
-            Start a new plan by uploading a floor plan image or PDF, or enter rooms manually.
-          </p>
+      <section className="hero-band">
+        <span className="eyebrow">Bill of Quantities</span>
+        <h1 className="page-title">Project Estimates</h1>
+        <p className="muted-copy">
+          Start a new estimate by uploading a floor plan or entering room dimensions directly.
+        </p>
+
+        <div className="create-row">
+          <label className="field grow-field">
+            <span>Project name</span>
+            <input
+              placeholder="e.g. Anna Nagar 2BHK Residence"
+              value={projectName}
+              maxLength={120}
+              onChange={(event) => setProjectName(event.target.value)}
+            />
+          </label>
+          <label className="field location-field">
+            <span>Location</span>
+            <input
+              value={location}
+              maxLength={80}
+              onChange={(event) => setLocation(event.target.value)}
+            />
+          </label>
         </div>
 
-        <div className="create-plan-box">
-          <div className="create-plan-inputs">
-            <label className="field">
-              <span>Project name</span>
-              <input
-                placeholder="e.g. Anna Nagar 2BHK Residence"
-                value={projectName}
-                maxLength={120}
-                onChange={(event) => setProjectName(event.target.value)}
-              />
-            </label>
-            <label className="field">
-              <span>Location</span>
-              <input
-                value={location}
-                maxLength={80}
-                onChange={(event) => setLocation(event.target.value)}
-              />
-            </label>
-          </div>
-
-          <div className="create-plan-actions">
-            <button
-              className="primary-button"
-              type="button"
-              disabled={Boolean(creatingMode)}
-              onClick={() => handleCreate('upload')}
-            >
-              <FileUp size={16} />
-              <span>{creatingMode === 'upload' ? 'Creating...' : 'Upload plan'}</span>
-            </button>
-            <button
-              className="secondary-button"
-              type="button"
-              disabled={Boolean(creatingMode)}
-              onClick={() => handleCreate('manual')}
-            >
-              <PenSquare size={16} />
-              <span>{creatingMode === 'manual' ? 'Creating...' : 'Manual entry'}</span>
-            </button>
-          </div>
+        <div className="action-row">
+          <button
+            className="primary-button"
+            type="button"
+            disabled={Boolean(creatingMode)}
+            onClick={() => handleCreate('upload')}
+          >
+            {creatingMode === 'upload' ? 'Creating...' : 'Upload floor plan'}
+          </button>
+          <button
+            className="secondary-button"
+            type="button"
+            disabled={Boolean(creatingMode)}
+            onClick={() => handleCreate('manual')}
+          >
+            {creatingMode === 'manual' ? 'Creating...' : 'Manual room entry'}
+          </button>
         </div>
       </section>
 
-      {error && <p className="error-banner" role="alert">{error}</p>}
+      {error && <p className="error-line" role="alert">{error}</p>}
 
       <section className="section-block">
         <div className="section-head">
           <h2>Saved plans</h2>
-          <span className="muted-copy">{plans.length} plan(s)</span>
+          <span className="muted-copy">{plans.length} total</span>
         </div>
 
         {loading ? (
           <p className="muted-copy">Loading plans...</p>
         ) : plans.length === 0 ? (
-          <div className="empty-card">
-            <p>No plans yet. Enter a project name above to create your first BOQ estimate.</p>
-          </div>
+          <p className="muted-copy empty-copy">
+            No plans yet. Enter a project name above to begin your first estimate.
+          </p>
         ) : (
-          <div className="plans-grid">
+          <div className="plans-list">
             {plans.map((plan, index) => (
               <article
                 key={plan._id}
-                className="plan-card"
-                style={{ animationDelay: `${index * 65}ms` }}
+                className="plan-row"
+                style={{ animationDelay: `${index * 60}ms` }}
               >
-                <div className="plan-card-top">
-                  <span className={`status-badge status-${plan.status}`}>{formatStatus(plan.status)}</span>
-                  <span className="location-pill">{plan.location}</span>
+                <div className="plan-row-main">
+                  <h3>{plan.projectName}</h3>
+                  <p className="plan-row-meta">
+                    <span>{plan.location}</span>
+                    <span>{plan.rooms?.length || 0} room(s)</span>
+                    <span className={`status-text status-${plan.status}`}>{formatStatus(plan.status)}</span>
+                  </p>
                 </div>
-                <h3>{plan.projectName}</h3>
-                <div className="plan-card-meta">
-                  <span>{plan.rooms?.length || 0} room(s)</span>
-                  <span className="mono-value">
+
+                <div className="plan-row-right">
+                  <span className="amount-text">
                     {plan.totalCost > 0 ? formatInr(plan.totalCost) : 'Not calculated'}
                   </span>
-                </div>
-                <div className="plan-card-actions">
-                  <button
-                    className="primary-button small-button"
-                    type="button"
-                    onClick={() => navigate(routeForJobStatus(plan))}
-                  >
-                    <FolderOpen size={15} />
-                    <span>Open</span>
-                  </button>
-                  <button
-                    className="danger-ghost-button small-button"
-                    type="button"
-                    onClick={() => handleDelete(plan._id)}
-                  >
-                    <Trash2 size={15} />
-                    <span>Delete</span>
-                  </button>
+                  <div className="row-links">
+                    <button
+                      className="text-button accent-text"
+                      type="button"
+                      onClick={() => navigate(routeForJobStatus(plan))}
+                    >
+                      Open
+                    </button>
+                    <button
+                      className="text-button danger-text"
+                      type="button"
+                      onClick={() => handleDelete(plan._id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
