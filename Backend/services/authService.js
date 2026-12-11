@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken'
 
 const tokenLifetimeSeconds = 60 * 60 * 24 * 7
 const cookieName = 'boq_auth'
+const allowedRoles = ['admin', 'member']
 const bcryptPrefix = 'bcrypt-sha256$'
 
 function authError(message, status = 401) {
@@ -52,7 +53,7 @@ export async function verifyPassword(password, passwordHash) {
 
 export function createAuthToken(user) {
   return jwt.sign(
-    {},
+    { role: user.role || 'member' },
     getJwtSecret(),
     {
       algorithm: 'HS256',
@@ -77,6 +78,7 @@ function verifyAuthToken(token) {
       typeof payload !== 'object'
       || typeof payload.sub !== 'string'
       || !/^[\da-f]{24}$/i.test(payload.sub)
+      || (payload.role !== undefined && !allowedRoles.includes(payload.role))
       || !Number.isInteger(payload.exp)
     ) {
       throw new Error('Invalid token')
@@ -109,14 +111,12 @@ export function clearAuthCookie(res) {
 }
 
 export function publicUser(user) {
-  const admins = new Set((process.env.ADMIN_EMAILS || '')
-    .split(',')
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean))
+  const role = user.role || 'member'
   return {
     id: String(user._id),
     name: user.name,
     email: user.email,
-    isAdmin: admins.has(String(user.email || '').toLowerCase()),
+    role,
+    isAdmin: role === 'admin',
   }
 }

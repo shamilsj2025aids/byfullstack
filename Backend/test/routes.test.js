@@ -192,6 +192,24 @@ describe('authentication routes', () => {
     })
     expect(goodLogin.status).toBe(200)
   })
+
+  test('blocks NoSQL injection payloads and enforces RBAC on admin rate sync', async () => {
+    const injection = await request(app).post('/api/auth/login').send({
+      email: { $ne: null },
+      password: 'a-secure-password',
+    })
+    expect(injection.status).toBe(400)
+
+    const member = request.agent(app)
+    const memberReg = await register(member, 'member@boq.test', 'Regular Member')
+    expect(memberReg.body.data.role).toBe('member')
+    expect((await member.post('/api/rates/sync')).status).toBe(403)
+
+    const admin = request.agent(app)
+    const adminReg = await register(admin, 'admin@boq.test', 'Admin User')
+    expect(adminReg.body.data.role).toBe('admin')
+    expect((await admin.post('/api/rates/sync')).status).toBe(200)
+  })
 })
 
 describe('plan ownership and state machine routes', () => {

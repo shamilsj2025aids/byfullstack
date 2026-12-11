@@ -44,3 +44,40 @@ export function validateId(id) {
     throw error
   }
 }
+
+function hasUnsafeMongoKey(value) {
+  if (!value || typeof value !== 'object') return false
+  if (Array.isArray(value)) {
+    return value.some((item) => hasUnsafeMongoKey(item))
+  }
+  for (const [key, nested] of Object.entries(value)) {
+    if (key.startsWith('$') || key.includes('.')) {
+      return true
+    }
+    if (hasUnsafeMongoKey(nested)) {
+      return true
+    }
+  }
+  return false
+}
+
+export function rejectNoSqlInjection(req, res, next) {
+  if (hasUnsafeMongoKey(req.body) || hasUnsafeMongoKey(req.query) || hasUnsafeMongoKey(req.params)) {
+    const error = new Error('Invalid characters in request parameters.')
+    error.status = 400
+    next(error)
+    return
+  }
+  next()
+}
+
+export function validateWithSchema(schema, value) {
+  const result = schema.safeParse(value)
+  if (!result.success) {
+    const firstIssue = result.error.issues?.[0]?.message || 'Request data failed validation.'
+    const error = new Error(firstIssue)
+    error.status = 400
+    throw error
+  }
+  return result.data
+}

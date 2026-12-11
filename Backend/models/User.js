@@ -22,6 +22,12 @@ const userSchema = new mongoose.Schema({
     required: true,
     select: false,
   },
+  role: {
+    type: String,
+    enum: ['admin', 'member'],
+    default: 'member',
+    required: true,
+  },
 }, {
   timestamps: true,
   strict: 'throw',

@@ -17,8 +17,11 @@ function configuredAdmins() {
 export async function requireAuth(req, res, next) {
   try {
     const payload = readAuthUser(req)
-    const user = await User.findById(payload.sub).select('_id name email').lean()
+    const user = await User.findById(payload.sub).select('_id name email role').lean()
     if (!user) throw authError('Authentication is required.')
+    if (!user.role) {
+      user.role = configuredAdmins().has(String(user.email || '').toLowerCase()) ? 'admin' : 'member'
+    }
     req.user = user
     next()
   } catch (error) {
@@ -26,11 +29,14 @@ export async function requireAuth(req, res, next) {
   }
 }
 
-export function requireAdmin(req, res, next) {
-  const email = req.user?.email?.toLowerCase()
-  if (!email || !configuredAdmins().has(email)) {
-    next(authError('You do not have permission to perform this action.', 403))
-    return
+export function requireRole(role) {
+  return (req, res, next) => {
+    if (req.user?.role !== role) {
+      next(authError('You do not have permission to perform this action.', 403))
+      return
+    }
+    next()
   }
-  next()
 }
+
+export const requireAdmin = requireRole('admin')

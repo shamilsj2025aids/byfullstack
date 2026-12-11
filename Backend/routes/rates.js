@@ -1,11 +1,11 @@
 import { Router } from 'express'
 import { listRates, syncRates } from '../controllers/rateController.js'
-import { requireAdmin, requireAuth } from '../middleware/auth.js'
+import { requireAuth, requireRole } from '../middleware/auth.js'
 
 const router = Router()
 
 router.use(requireAuth)
 router.get('/', listRates)
-router.post('/sync', requireAdmin, syncRates)
+router.post('/sync', requireRole('admin'), syncRates)
 
 export default router
